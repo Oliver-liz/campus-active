@@ -1,0 +1,239 @@
+
+/* General page styles */
+body {
+    background-color: #111315;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #191c1f;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-brand span {
+    color: #9565D9;
+}
+
+.nav-link {
+    color: #ffffff;
+    margin-left: 15px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #9565D9;
+}
+
+/* Home hero section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600") center/cover;
+    padding: 110px 0;
+}
+
+.hero-section h1 {
+    font-size: 65px;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.hero-section h1 span,
+.page-header h1 span {
+    color: #9565D9;
+}
+
+.hero-description {
+    color: #dddddd;
+    max-width: 500px;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* Purple text and buttons */
+.green-text {
+    color: #9565D9;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.btn-green {
+    background-color: #9565D9;
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.btn-green:hover {
+    background-color: #8050C2;
+    color: #ffffff;
+}
+
+/* Other page headers */
+.page-header {
+    background-color: #191c1f;
+    padding: 75px 0;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.page-header p:not(.green-text) {
+    color: #cccccc;
+}
+
+/* Section headings */
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.section-heading p {
+    color: #aaaaaa;
+}
+
+/* Feature and product cards */
+.feature-card {
+    background-color: #1c2023;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.card-content p {
+    color: #bbbbbb;
+}
+
+.text-link {
+    color: #9565D9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.text-link:hover {
+    color: #ffffff;
+}
+
+
+/* Weather section - Mobile style widget */
+.weather-box {
+    background-color: #1c2023;
+    border: 1px solid #34303d;
+    border-left: 4px solid #9565D9;
+    border-radius: 18px;
+    padding: 18px;
+    width: 100%;
+    max-width: 280px;
+    min-height: 150px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+}
+
+.weather-icon {
+    font-size: 38px;
+    color: #9565D9;
+}
+
+/* Filter buttons */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: #252a2e;
+    color: #ffffff;
+    border: 1px solid #444444;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #9565D9;
+    color: #ffffff;
+    border-color: #9565D9;
+}
+
+/* Messages */
+.cart-message {
+    color: #9565D9;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #191c1f;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responsive design for phones and tablets */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+    }
+
+    .page-header h1 {
+        font-size: 35px;
+    }
+
+    .weather-box {
+        align-items: flex-start;
+    }
+}
