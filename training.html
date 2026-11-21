@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Active | Training</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CAMPUS <span>ACTIVE</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sports.html">Sports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Heading -->
+    <header class="page-header">
+        <div class="container">
+            <p class="green-text">BUILD YOUR ROUTINE</p>
+            <h1>FIND YOUR <span>STRENGTH.</span></h1>
+            <p>Explore workouts and find the right routine for you.</p>
+        </div>
+    </header>
+
+    <!-- Workout Section -->
+    <main class="container my-5">
+        <div class="section-heading">
+            <h2>Workout Library</h2>
+            <p>Choose a workout category.</p>
+        </div>
+
+        <!-- Workout Category Filters -->
+        <div class="filter-buttons mb-4">
+            <button class="filter-btn active" data-filter="all" data-filter-group="training">All</button>
+            <button class="filter-btn" data-filter="arms" data-filter-group="training">Arms</button>
+            <button class="filter-btn" data-filter="chest" data-filter-group="training">Chest</button>
+            <button class="filter-btn" data-filter="legs" data-filter-group="training">Legs</button>
+            <button class="filter-btn" data-filter="cardio" data-filter-group="training">Cardio</button>
+        </div>
+
+        <div class="row g-4" id="workout-list">
+
+            <div class="col-md-4 searchable-card" data-category="arms">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700" alt="Person training arms with weights">
+                    <div class="card-content">
+                        <span class="green-text">ARMS</span>
+                        <h3>Upper Body Workout</h3>
+                        <p>30 minutes | Beginner</p>
+                        <button class="btn btn-green details-btn" data-workout="Upper Body Workout">View Routine</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 searchable-card" data-category="chest">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=700" alt="Person doing a chest exercise">
+                    <div class="card-content">
+                        <span class="green-text">CHEST</span>
+                        <h3>Chest Training</h3>
+                        <p>25 minutes | Intermediate</p>
+                        <button class="btn btn-green details-btn" data-workout="Chest Training">View Routine</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 searchable-card" data-category="legs">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700" alt="Person exercising at a gym">
+                    <div class="card-content">
+                        <span class="green-text">LEGS</span>
+                        <h3>Leg Day</h3>
+                        <p>40 minutes | Intermediate</p>
+                        <button class="btn btn-green details-btn" data-workout="Leg Day">View Routine</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 searchable-card" data-category="cardio">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=700" alt="Runner exercising outdoors">
+                    <div class="card-content">
+                        <span class="green-text">CARDIO</span>
+                        <h3>Outdoor Running</h3>
+                        <p>20 minutes | Beginner</p>
+                        <button class="btn btn-green details-btn" data-workout="Outdoor Running">View Routine</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>CAMPUS ACTIVE © 2026 | Stay active. Stay connected.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

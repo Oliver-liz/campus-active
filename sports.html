@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Active | Sports</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CAMPUS <span>ACTIVE</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="sports.html">Sports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Heading -->
+    <header class="page-header">
+        <div class="container">
+            <p class="green-text">SUPPORT YOUR CAMPUS</p>
+            <h1>GET IN THE <span>GAME.</span></h1>
+            <p>Discover sports, campus activities and upcoming events.</p>
+        </div>
+    </header>
+
+    <!-- Sports Events -->
+    <main class="container my-5">
+        <div class="section-heading">
+            <h2>Upcoming Sports Events</h2>
+            <p>Check out these sample campus events.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 searchable-card" data-category="basketball">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700" alt="Basketball game">
+                    <div class="card-content">
+                        <span class="green-text">BASKETBALL</span>
+                        <h3>College Basketball Game</h3>
+                        <p>Date: December 2, 2026</p>
+                        <p>Time: 6:00 PM</p>
+                        <p>Location: Campus Gym</p>
+                        <button class="btn btn-green event-btn" data-event="College Basketball Game">View Event</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 searchable-card" data-category="soccer">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700" alt="Soccer players on a field">
+                    <div class="card-content">
+                        <span class="green-text">SOCCER</span>
+                        <h3>Campus Soccer Match</h3>
+                        <p>Date: December 5, 2026</p>
+                        <p>Time: 4:00 PM</p>
+                        <p>Location: Soccer Field</p>
+                        <button class="btn btn-green event-btn" data-event="Campus Soccer Match">View Event</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 searchable-card" data-category="volleyball">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=700" alt="Volleyball game">
+                    <div class="card-content">
+                        <span class="green-text">VOLLEYBALL</span>
+                        <h3>Volleyball Tournament</h3>
+                        <p>Date: December 8, 2026</p>
+                        <p>Time: 5:30 PM</p>
+                        <p>Location: Sports Center</p>
+                        <button class="btn btn-green event-btn" data-event="Volleyball Tournament">View Event</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="cart-message mt-4" id="event-message" aria-live="polite"></p>
+        <p class="small text-secondary mt-3">Note: These are example events for the MVP, not confirmed campus schedules.</p>
+    </main>
+
+    <footer>
+        <p>CAMPUS ACTIVE © 2026 | Stay active. Stay connected.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
