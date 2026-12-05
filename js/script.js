@@ -74,14 +74,79 @@ filterButtons.forEach(button => {
     });
 });
 
-// Show a message when someone clicks a workout button
+// Workout routine information
+const workoutRoutines = {
+    "Upper Body Workout": {
+        description: "A beginner-friendly routine to strengthen your upper body.",
+        exercises: [
+            "Push-ups - 3 sets of 10 repetitions",
+            "Dumbbell curls - 3 sets of 12 repetitions",
+            "Shoulder presses - 3 sets of 10 repetitions",
+            "Tricep extensions - 3 sets of 12 repetitions"
+        ]
+    },
+
+    "Chest Training": {
+        description: "An intermediate routine focused on building chest strength.",
+        exercises: [
+            "Bench press - 3 sets of 10 repetitions",
+            "Incline dumbbell press - 3 sets of 12 repetitions",
+            "Chest fly - 3 sets of 12 repetitions",
+            "Push-ups - 2 sets of 15 repetitions"
+        ]
+    },
+
+    "Leg Day": {
+        description: "An intermediate workout focused on leg strength.",
+        exercises: [
+            "Squats - 3 sets of 12 repetitions",
+            "Lunges - 3 sets of 10 repetitions",
+            "Leg presses - 3 sets of 12 repetitions",
+            "Calf raises - 3 sets of 15 repetitions"
+        ]
+    },
+
+    "Outdoor Running": {
+        description: "A beginner-friendly cardio routine to improve endurance.",
+        exercises: [
+            "Warm-up walk - 5 minutes",
+            "Easy running - 10 minutes",
+            "Walking recovery - 2 minutes",
+            "Cool-down walk - 3 minutes"
+        ]
+    }
+};
+
+// Show workout details when a button is clicked
 const workoutButtons = document.querySelectorAll(".details-btn");
 
 workoutButtons.forEach(button => {
     button.addEventListener("click", function () {
         const workoutName = this.getAttribute("data-workout");
+        const routine = workoutRoutines[workoutName];
 
-        alert("You selected: " + workoutName + ". Workout details coming soon!");
+        const detailsSection = document.getElementById("workout-details");
+        const workoutTitle = document.getElementById("workout-title");
+        const workoutDescription = document.getElementById("workout-description");
+        const workoutExercises = document.getElementById("workout-exercises");
+
+        if (routine && detailsSection) {
+            workoutTitle.textContent = workoutName;
+            workoutDescription.textContent = routine.description;
+
+            // Clear the previous exercises
+            workoutExercises.innerHTML = "";
+
+            // Display the selected exercises
+            routine.exercises.forEach(exercise => {
+                const listItem = document.createElement("li");
+                listItem.textContent = exercise;
+                workoutExercises.appendChild(listItem);
+            });
+
+            detailsSection.hidden = false;
+            detailsSection.scrollIntoView({ behavior: "smooth" });
+        }
     });
 });
 
