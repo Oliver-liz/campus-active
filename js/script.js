@@ -11,11 +11,33 @@ if (weatherInfo) {
     fetch(weatherURL)
         .then(response => response.json())
         .then(data => {
-            const temperature = data.current.temperature_2m;
-            const weatherCode = data.current.weather_code;
+const temperature = data.current.temperature_2m;
+const weatherCode = data.current.weather_code;
 
-            weatherInfo.textContent =
-                "Current temperature: " + temperature + "°F | Weather code: " + weatherCode;
+let weatherDescription = "Unknown conditions";
+
+if (weatherCode === 0) {
+    weatherDescription = "Clear sky";
+} else if (weatherCode === 1) {
+    weatherDescription = "Mainly clear";
+} else if (weatherCode === 2) {
+    weatherDescription = "Partly cloudy";
+} else if (weatherCode === 3) {
+    weatherDescription = "Overcast";
+} else if (weatherCode === 45 || weatherCode === 48) {
+    weatherDescription = "Foggy";
+} else if (weatherCode >= 51 && weatherCode <= 67) {
+    weatherDescription = "Rain or drizzle";
+} else if (weatherCode >= 71 && weatherCode <= 77) {
+    weatherDescription = "Snow";
+} else if (weatherCode >= 80 && weatherCode <= 82) {
+    weatherDescription = "Rain showers";
+} else if (weatherCode >= 95) {
+    weatherDescription = "Thunderstorm";
+}
+
+weatherInfo.textContent =
+    "Current temperature: " + temperature + "°F | " + weatherDescription;
         })
         .catch(error => {
             weatherInfo.textContent = "Weather information is currently unavailable.";
