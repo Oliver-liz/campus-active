@@ -134,10 +134,10 @@ workoutButtons.forEach(button => {
             workoutTitle.textContent = workoutName;
             workoutDescription.textContent = routine.description;
 
-            // Clear the previous exercises
+            // Clear previous exercises
             workoutExercises.innerHTML = "";
 
-            // Display the selected exercises
+            // Display selected exercises
             routine.exercises.forEach(exercise => {
                 const listItem = document.createElement("li");
                 listItem.textContent = exercise;
@@ -193,16 +193,49 @@ function updateCart() {
     cartTotal.textContent = "Total: $" + total.toFixed(2);
 }
 
-// Show information when someone selects a sports event
+// Sports event information
+const sportsEvents = {
+    "College Basketball Game": {
+        date: "December 2, 2026",
+        time: "6:00 PM",
+        location: "Campus Gym",
+        description: "Watch the campus basketball teams compete in this sample game."
+    },
+
+    "Campus Soccer Match": {
+        date: "December 5, 2026",
+        time: "4:00 PM",
+        location: "Soccer Field",
+        description: "Enjoy a sample campus soccer match and support the players."
+    },
+
+    "Volleyball Tournament": {
+        date: "December 8, 2026",
+        time: "5:30 PM",
+        location: "Sports Center",
+        description: "Watch teams compete in this sample volleyball tournament."
+    }
+};
+
+// Show event details when a button is clicked
 const eventButtons = document.querySelectorAll(".event-btn");
 
 eventButtons.forEach(button => {
     button.addEventListener("click", function () {
         const eventName = this.getAttribute("data-event");
-        const eventMessage = document.getElementById("event-message");
+        const event = sportsEvents[eventName];
 
-        if (eventMessage) {
-            eventMessage.textContent = "You selected: " + eventName;
+        const detailsSection = document.getElementById("event-details");
+
+        if (event && detailsSection) {
+            document.getElementById("event-title").textContent = eventName;
+            document.getElementById("event-date").textContent = "Date: " + event.date;
+            document.getElementById("event-time").textContent = "Time: " + event.time;
+            document.getElementById("event-location").textContent = "Location: " + event.location;
+            document.getElementById("event-description").textContent = event.description;
+
+            detailsSection.hidden = false;
+            detailsSection.scrollIntoView({ behavior: "smooth" });
         }
     });
 });

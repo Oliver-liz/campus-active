@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Active | Sports</title>
 
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +19,10 @@
         <div class="container">
             <a class="navbar-brand" href="index.html">CAMPUS <span>ACTIVE</span></a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -25,7 +31,7 @@
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
                     <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="sports.html">Sports</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="sports.html" aria-current="page">Sports</a></li>
                 </ul>
             </div>
         </div>
@@ -49,59 +55,82 @@
 
         <div class="row g-4">
 
+            <!-- Basketball Event -->
             <div class="col-md-4 searchable-card" data-category="basketball">
                 <div class="feature-card">
-                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700" alt="Basketball game">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700"
+                        alt="Basketball game">
                     <div class="card-content">
                         <span class="green-text">BASKETBALL</span>
                         <h3>College Basketball Game</h3>
                         <p>Date: December 2, 2026</p>
                         <p>Time: 6:00 PM</p>
                         <p>Location: Campus Gym</p>
-                        <button class="btn btn-green event-btn" data-event="College Basketball Game">View Event</button>
+                        <button class="btn btn-green event-btn"
+                            data-event="College Basketball Game">View Event</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Soccer Event -->
             <div class="col-md-4 searchable-card" data-category="soccer">
                 <div class="feature-card">
-                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700" alt="Soccer players on a field">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700"
+                        alt="Soccer players on a field">
                     <div class="card-content">
                         <span class="green-text">SOCCER</span>
                         <h3>Campus Soccer Match</h3>
                         <p>Date: December 5, 2026</p>
                         <p>Time: 4:00 PM</p>
                         <p>Location: Soccer Field</p>
-                        <button class="btn btn-green event-btn" data-event="Campus Soccer Match">View Event</button>
+                        <button class="btn btn-green event-btn"
+                            data-event="Campus Soccer Match">View Event</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Volleyball Event -->
             <div class="col-md-4 searchable-card" data-category="volleyball">
                 <div class="feature-card">
-                    <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=700" alt="Volleyball game">
+                    <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=700"
+                        alt="Volleyball game">
                     <div class="card-content">
                         <span class="green-text">VOLLEYBALL</span>
                         <h3>Volleyball Tournament</h3>
                         <p>Date: December 8, 2026</p>
                         <p>Time: 5:30 PM</p>
                         <p>Location: Sports Center</p>
-                        <button class="btn btn-green event-btn" data-event="Volleyball Tournament">View Event</button>
+                        <button class="btn btn-green event-btn"
+                            data-event="Volleyball Tournament">View Event</button>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <p class="cart-message mt-4" id="event-message" aria-live="polite"></p>
-        <p class="small text-secondary mt-3">Note: These are example events for the MVP, not confirmed campus schedules.</p>
+        <!-- Selected Event Details -->
+        <section class="cart-message mt-5 p-4" id="event-details"
+            aria-live="polite" hidden>
+            <h3 id="event-title">Event Details</h3>
+            <p id="event-date"></p>
+            <p id="event-time"></p>
+            <p id="event-location"></p>
+            <p id="event-description"></p>
+        </section>
+
+        <p class="small text-secondary mt-3">
+            Note: These are example events for the MVP, not confirmed campus schedules.
+        </p>
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>CAMPUS ACTIVE © 2026 | Stay active. Stay connected.</p>
     </footer>
 
+    <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
+
 </body>
 </html>
