@@ -11,33 +11,33 @@ if (weatherInfo) {
     fetch(weatherURL)
         .then(response => response.json())
         .then(data => {
-const temperature = data.current.temperature_2m;
-const weatherCode = data.current.weather_code;
+            const temperature = data.current.temperature_2m;
+            const weatherCode = data.current.weather_code;
 
-let weatherDescription = "Unknown conditions";
+            let weatherDescription = "Unknown conditions";
 
-if (weatherCode === 0) {
-    weatherDescription = "Clear sky";
-} else if (weatherCode === 1) {
-    weatherDescription = "Mainly clear";
-} else if (weatherCode === 2) {
-    weatherDescription = "Partly cloudy";
-} else if (weatherCode === 3) {
-    weatherDescription = "Overcast";
-} else if (weatherCode === 45 || weatherCode === 48) {
-    weatherDescription = "Foggy";
-} else if (weatherCode >= 51 && weatherCode <= 67) {
-    weatherDescription = "Rain or drizzle";
-} else if (weatherCode >= 71 && weatherCode <= 77) {
-    weatherDescription = "Snow";
-} else if (weatherCode >= 80 && weatherCode <= 82) {
-    weatherDescription = "Rain showers";
-} else if (weatherCode >= 95) {
-    weatherDescription = "Thunderstorm";
-}
+            if (weatherCode === 0) {
+                weatherDescription = "Clear sky";
+            } else if (weatherCode === 1) {
+                weatherDescription = "Mainly clear";
+            } else if (weatherCode === 2) {
+                weatherDescription = "Partly cloudy";
+            } else if (weatherCode === 3) {
+                weatherDescription = "Overcast";
+            } else if (weatherCode === 45 || weatherCode === 48) {
+                weatherDescription = "Foggy";
+            } else if (weatherCode >= 51 && weatherCode <= 67) {
+                weatherDescription = "Rain or drizzle";
+            } else if (weatherCode >= 71 && weatherCode <= 77) {
+                weatherDescription = "Snow";
+            } else if (weatherCode >= 80 && weatherCode <= 82) {
+                weatherDescription = "Rain showers";
+            } else if (weatherCode >= 95) {
+                weatherDescription = "Thunderstorm";
+            }
 
-weatherInfo.textContent =
-    "Current temperature: " + temperature + "°F | " + weatherDescription;
+            weatherInfo.textContent =
+                "Current temperature: " + temperature + "°F | " + weatherDescription;
         })
         .catch(error => {
             weatherInfo.textContent = "Weather information is currently unavailable.";
@@ -85,17 +85,48 @@ workoutButtons.forEach(button => {
     });
 });
 
-// Add a product to the example shopping cart
+// Shopping cart
+let cart = [];
+
 const cartButtons = document.querySelectorAll(".add-cart-btn");
 
 cartButtons.forEach(button => {
     button.addEventListener("click", function () {
         const productName = this.getAttribute("data-product");
-        const cartMessage = document.getElementById("cart-message");
+        const productPrice = Number(this.getAttribute("data-price"));
 
-        cartMessage.textContent = productName + " added to your cart!";
+        // Add selected product to the cart
+        cart.push({
+            name: productName,
+            price: productPrice
+        });
+
+        updateCart();
     });
 });
+
+// Update shopping cart information
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    if (!cartItems || !cartTotal) {
+        return;
+    }
+
+    let total = 0;
+    let productList = "";
+
+    cart.forEach(product => {
+        productList += product.name + " - $" +
+            product.price.toFixed(2) + "<br>";
+
+        total += product.price;
+    });
+
+    cartItems.innerHTML = productList;
+    cartTotal.textContent = "Total: $" + total.toFixed(2);
+}
 
 // Show information when someone selects a sports event
 const eventButtons = document.querySelectorAll(".event-btn");
@@ -105,6 +136,8 @@ eventButtons.forEach(button => {
         const eventName = this.getAttribute("data-event");
         const eventMessage = document.getElementById("event-message");
 
-        eventMessage.textContent = "You selected: " + eventName;
+        if (eventMessage) {
+            eventMessage.textContent = "You selected: " + eventName;
+        }
     });
 });
